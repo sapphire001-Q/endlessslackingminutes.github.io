@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>亿分钟摸鱼 / Endless Slacking Minutes</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/meta/favicon-32.png">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- ========== 游戏容器（固定 480×800）========== -->
+  <div id="game-wrapper">
+
+  <!-- ========== 加载界面 ========== -->
+  <div id="loading" class="screen active">
+    <div class="loading-content">
+      <div class="loading-title">🎰 亿分钟摸鱼</div>
+      <div class="loading-subtitle">加载中...</div>
+      <div class="loading-bar">
+        <div id="loading-progress" class="loading-bar-fill"></div>
+      </div>
+      <div id="loading-text" class="loading-text">准备中...</div>
+    </div>
+  </div>
+
+  <!-- ========== 开始界面 ========== -->
+  <div id="start-screen" class="screen">
+    <img class="front-panel" src="assets/images/bg/前挡板.png" alt="">
+  </div>
+
+  <!-- ========== 游戏主界面 ========== -->
+  <div id="game-screen" class="screen">
+    <!-- 顶部栏 -->
+    <div class="top-bar">
+      <div class="top-item">
+        <span class="top-icon">⏱️</span>
+        <span id="timer-display" class="top-value">60</span>
+      </div>
+      <div class="top-item">
+        <span class="top-icon">💰</span>
+        <span id="coins-display" class="top-value">100</span>
+      </div>
+      <div class="top-item">
+        <span class="top-icon">🎯</span>
+        <span class="top-value">200</span>
+      </div>
+      <button id="btn-audio" class="btn-icon" type="button" aria-label="切换静音" title="静音">🔊</button>
+    </div>
+
+    <!-- 游戏区域 -->
+    <div id="game-area" class="game-area">
+      <!-- 老板图片 -->
+      <img id="boss-img" class="boss-img" src="assets/images/boss/老板.png" alt="">
+      <!-- 前挡板（常驻前景） -->
+      <img class="front-panel" src="assets/images/bg/前挡板.png" alt="">
+      <!-- 连击指示器 -->
+      <div id="combo-display" class="combo-display"></div>
+
+      <!-- 风险条（右侧竖向） -->
+      <div class="risk-bar-container">
+        <div class="risk-bar">
+          <div id="risk-bar-fill" class="risk-bar-fill"></div>
+        </div>
+        <span id="risk-label" class="risk-label">安全</span>
+      </div>
+
+      <!-- Slot 3×3 网格 — v2 按列分组 -->
+      <div id="slot-grid" class="slot-grid">
+        <!-- 伪装覆盖层（直接叠在 slot-grid 上） -->
+        <div id="disguise-overlay" class="disguise-overlay"></div>
+        <!-- 列 0 -->
+        <div class="slot-column" data-column="0">
+          <div class="slot-reel-strip">
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+          </div>
+        </div>
+        <!-- 列 1 -->
+        <div class="slot-column" data-column="1">
+          <div class="slot-reel-strip">
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+          </div>
+        </div>
+        <!-- 列 2 -->
+        <div class="slot-column" data-column="2">
+          <div class="slot-reel-strip">
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 停止提示文字 -->
+      <div id="stop-hint" class="stop-hint"></div>
+
+      <!-- 老板警告弹窗 -->
+      <div id="boss-warning" class="boss-warning">
+        <div class="boss-warning-content">
+          <img class="boss-warning-img" src="assets/images/boss/老板来了预警.png" alt="老板来了！">
+          <div class="boss-countdown">5</div>
+          <div class="boss-warning-hint">点击空白处快速伪装！</div>
+        </div>
+      </div>
+
+      <!-- 摸鱼狂热红光蒙层 -->
+      <div id="fever-overlay" class="fever-overlay"></div>
+    </div>
+
+    <!-- 摸鱼开始按钮（图片按钮，底部居中） -->
+    <button id="btn-spin" class="btn-spin-img" type="button" aria-label="摸鱼开始">
+      <img src="assets/images/ui/摸鱼开始按钮.png" alt="摸鱼开始">
+      <span class="btn-spin-label" id="btn-spin-label">-3 摸一下</span>
+    </button>
+
+    <!-- 假装工作按钮（浮动圆形，右下角） -->
+    <button id="btn-fakework" class="btn-fakework-circle" type="button" aria-label="假装工作，降低风险值">💼</button>
+
+    <!-- 加倍按钮（浮动圆形） -->
+    <button id="btn-gamble" class="btn-gamble-circle" type="button" aria-label="加倍赌博，消耗6金币">2×</button>
+  </div>
+
+  <!-- ========== 结算界面 ========== -->
+  <div id="result-screen" class="screen">
+    <div class="result-content">
+      <h2 id="result-title" class="result-title"></h2>
+      <div id="result-stats" class="result-stats"></div>
+      <button id="btn-restart" class="btn btn-primary btn-large" type="button" aria-label="重新开始游戏">再来一局</button>
+    </div>
+  </div>
+
+  </div><!-- /#game-wrapper -->
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

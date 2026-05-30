@@ -1,0 +1,13 @@
+{
+  "name": "time-is-money",
+  "version": "1.0.0",
+  "description": "亿分钟摸鱼 / Endless Slacking Minutes — 高压摸鱼 Slot 游戏",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "export-config": "node scripts/export-config.mjs"
+  },
+  "devDependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

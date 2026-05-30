@@ -1,0 +1,33 @@
+# 压缩包
+*.rar
+*.zip
+*.7z
+
+# 生成的图片目录
+generated-images/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Node modules
+node_modules/
+
+# 日志文件
+*.log
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  
